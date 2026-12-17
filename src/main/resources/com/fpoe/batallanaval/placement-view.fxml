@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Pantalla de colocacion de barcos (HU-1) y verificacion del tablero enemigo (HU-3) -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="1000.0" prefHeight="680.0"
+            styleClass="game-root" stylesheets="@styles.css">
+
+    <padding>
+        <Insets top="20.0" right="30.0" bottom="20.0" left="30.0"/>
+    </padding>
+
+    <!-- ARRIBA: titulo e instrucciones -->
+    <top>
+        <VBox alignment="CENTER" spacing="6.0">
+            <Label text="COLOCA TU FLOTA" styleClass="screen-title"/>
+            <Label fx:id="playerLabel" text="Capitán" styleClass="subtitle"/>
+        </VBox>
+    </top>
+
+    <!-- CENTRO: tablero de posicion (izquierda) y flota con botones (derecha) -->
+    <center>
+        <HBox alignment="CENTER" spacing="40.0">
+            <padding>
+                <Insets top="15.0"/>
+            </padding>
+
+            <VBox alignment="TOP_CENTER" spacing="10.0">
+                <Label text="Tablero de posición" styleClass="section-label"/>
+                <!-- Aqui se dibuja el tablero 10x10 con coordenadas -->
+                <StackPane fx:id="positionBoardContainer" prefWidth="420.0" prefHeight="420.0"
+                           styleClass="board-container"/>
+            </VBox>
+
+            <VBox alignment="TOP_CENTER" spacing="14.0" prefWidth="300.0">
+                <Label text="Tu flota" styleClass="section-label"/>
+                <!-- Aqui van los barcos que se arrastran al tablero -->
+                <VBox fx:id="fleetBox" alignment="TOP_CENTER" spacing="10.0"
+                      prefHeight="280.0" styleClass="fleet-box">
+                    <padding>
+                        <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+                    </padding>
+                </VBox>
+                <Button fx:id="rotateButton" text="Girar barco (H / V)" prefWidth="240.0"
+                        styleClass="secondary-button"/>
+                <Button fx:id="showEnemyButton" text="Ver flota enemiga" prefWidth="240.0"
+                        styleClass="secondary-button"/>
+                <Button fx:id="startButton" text="¡Iniciar batalla!" prefWidth="240.0"
+                        styleClass="primary-button"/>
+                <Label fx:id="messageLabel" text="" styleClass="message" wrapText="true"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- ABAJO: ayuda -->
+    <bottom>
+        <Label text="Arrastra cada barco a tu tablero. Usa Girar para cambiar entre horizontal y vertical."
+               styleClass="hint" wrapText="true" BorderPane.alignment="CENTER"/>
+    </bottom>
+</BorderPane>
