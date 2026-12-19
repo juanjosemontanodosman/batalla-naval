@@ -107,4 +107,7 @@ public class Model implements Serializable {
         if (playerBoard.allShipsSunk()) return "MACHINE";
         return null;
     }
+
+    public Board getPlayerBoard() { return playerBoard; }
+    public Board getMachineBoard() { return machineBoard; }
 }
