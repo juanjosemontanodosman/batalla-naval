@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <!-- Pantalla de colocacion de barcos (HU-1) y verificacion del tablero enemigo (HU-3) -->
-<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane fx:controller="com.fpoe.batallanaval.controller.PlacementController" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             prefWidth="1000.0" prefHeight="680.0"
             styleClass="game-root" stylesheets="@styles.css">
 
