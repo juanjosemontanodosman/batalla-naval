@@ -268,3 +268,67 @@
     -fx-font-size: 13px;
     -fx-text-fill: white;
 }
+
+
+/* ===== Figura de cada tipo de barco ===== */
+
+/* Portaaviones */
+.carrier-deck {
+    -fx-fill: #4a5560;
+}
+
+.carrier-line {
+    -fx-fill: #f2c14e;
+}
+
+.carrier-island {
+    -fx-fill: #c5d1de;
+    -fx-stroke: #2c3e50;
+    -fx-stroke-width: 1px;
+}
+
+.carrier-plane {
+    -fx-fill: #eceff1;
+}
+
+/* Submarino */
+.sub-hull {
+    -fx-fill: #263238;
+    -fx-stroke: #90a4ae;
+    -fx-stroke-width: 1.5px;
+}
+
+.sub-fin {
+    -fx-fill: #37474f;
+}
+
+.sub-line {
+    -fx-stroke: #607d8b;
+    -fx-stroke-width: 1px;
+}
+
+.sub-sail {
+    -fx-fill: #546e7a;
+    -fx-stroke: #90a4ae;
+    -fx-stroke-width: 1px;
+}
+
+.sub-periscope {
+    -fx-fill: #f2c14e;
+}
+
+/* Destructor */
+.ship-gun {
+    -fx-stroke: #2c3e50;
+    -fx-stroke-width: 3px;
+    -fx-stroke-line-cap: round;
+}
+
+/* Fragata */
+.ship-mast {
+    -fx-fill: #5d4037;
+}
+
+.frigate-flag {
+    -fx-fill: #e53935;
+}
