@@ -1,0 +1,155 @@
+/* ===== Estilos generales de la Batalla Naval ===== */
+
+/* Fondo azul marino tipo oceano */
+.welcome-root {
+    -fx-background-color: linear-gradient(to bottom, #0b1f3a, #123a63);
+}
+
+/* Titulo grande */
+.title {
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f2c14e;
+}
+
+/* Texto debajo del titulo */
+.subtitle {
+    -fx-font-size: 15px;
+    -fx-text-fill: #d6e6f5;
+}
+
+/* Cuadro semitransparente del centro */
+.panel {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 14px;
+    -fx-border-color: rgba(79, 195, 247, 0.5);
+    -fx-border-radius: 14px;
+}
+
+.panel-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* Campo de texto del nickname */
+.text-field {
+    -fx-background-color: #0b1f3a;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #7f9bb8;
+    -fx-border-color: #4fc3f7;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-size: 14px;
+    -fx-padding: 8px;
+}
+
+/* Boton principal amarillo */
+.primary-button {
+    -fx-background-color: #f2c14e;
+    -fx-text-fill: #0b1f3a;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #ffd56b;
+}
+
+/* Boton secundario con borde azul claro */
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #4fc3f7;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-border-color: #4fc3f7;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: rgba(79, 195, 247, 0.15);
+}
+
+/* Mensajes (por ejemplo: "escribe tu nickname") */
+.message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #ff8a80;
+}
+
+/* Texto pequeno de la flota */
+.rules {
+    -fx-font-size: 12px;
+    -fx-text-fill: #9fb8d1;
+}
+
+/* ===== Barco decorativo (figuras 2D) ===== */
+.ship-hull {
+    -fx-fill: #8a9bb0;
+    -fx-stroke: #2c3e50;
+    -fx-stroke-width: 2px;
+}
+
+.ship-cabin {
+    -fx-fill: #c5d1de;
+    -fx-stroke: #2c3e50;
+    -fx-stroke-width: 1.5px;
+}
+
+.ship-detail {
+    -fx-fill: #e74c3c;
+    -fx-stroke: #2c3e50;
+}
+
+.ship-window {
+    -fx-fill: #f2c14e;
+}
+
+
+/* ===== Pantallas de juego (colocacion y batalla) ===== */
+
+/* Mismo fondo azul marino */
+.game-root {
+    -fx-background-color: linear-gradient(to bottom, #0b1f3a, #123a63);
+}
+
+/* Titulo de cada pantalla */
+.screen-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f2c14e;
+}
+
+/* Titulos de cada zona ("Tablero de posicion", "Tu flota") */
+.section-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* Recuadro donde va el tablero 10x10 */
+.board-container {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(79, 195, 247, 0.6);
+    -fx-border-radius: 10px;
+    -fx-border-width: 2px;
+}
+
+/* Recuadro donde estan los barcos por colocar */
+.fleet-box {
+    -fx-background-color: rgba(0, 0, 0, 0.2);
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(242, 193, 78, 0.5);
+    -fx-border-radius: 10px;
+    -fx-border-style: dashed;
+}
+
+/* Texto de ayuda de abajo */
+.hint {
+    -fx-font-size: 13px;
+    -fx-text-fill: #9fb8d1;
+}
