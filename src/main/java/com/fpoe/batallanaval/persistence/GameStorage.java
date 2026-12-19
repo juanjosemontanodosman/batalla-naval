@@ -28,8 +28,7 @@ public final class GameStorage {
             } catch (AtomicMoveNotSupportedException ex) {
                 Files.move(tmp, DATA, REPLACE_EXISTING);
             }
-            Files.writeString(TEXT, "Nickname: " + game.getNickname()
-                    + "\nBarcos enemigos hundidos: " + game.getSunkCount() + "\n");
+            Files.writeString(TEXT, summary(game));
         } finally {
             Files.deleteIfExists(tmp);
         }
@@ -48,9 +47,38 @@ public final class GameStorage {
                 + "java.lang.Integer;java.lang.Number;java.lang.String;!*"));
             if (!(in.readObject() instanceof GameFacade game))
                 throw new IOException("Archivo de partida invalido");
+            syncSummary(game);
             return game.getWinner() == null ? game : null;
         } catch (ClassNotFoundException | RuntimeException ex) {
             throw new IOException("Partida incompatible o danada", ex);
+        }
+    }
+
+    /** Construye el contenido del archivo plano en el formato original.
+     * @param game partida guardada
+     * @return nombre y cantidad de barcos enemigos hundidos
+     */
+    private static String summary(GameFacade game) {
+        return "Nickname: " + game.getNickname()
+                + "\nBarcos enemigos hundidos: " + game.getSunkCount() + "\n";
+    }
+
+    /** Lee y compara el resumen con la partida serializada. Si falta o no
+     * coincide, intenta regenerarlo sin impedir que se recupere la partida.
+     * @param game partida leida del archivo serializado
+     */
+    private static void syncSummary(GameFacade game) {
+        String expected = summary(game);
+        try {
+            if (Files.exists(TEXT) && Files.size(TEXT) < 65536
+                    && Files.readString(TEXT).equals(expected)) return;
+        } catch (IOException ex) {
+            System.err.println("No se pudo leer el resumen: " + ex.getMessage());
+        }
+        try {
+            Files.writeString(TEXT, expected);
+        } catch (IOException ex) {
+            System.err.println("No se pudo actualizar el resumen: " + ex.getMessage());
         }
     }
 }
