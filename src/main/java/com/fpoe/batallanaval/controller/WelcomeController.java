@@ -53,7 +53,8 @@ public class WelcomeController {
 
             player.setText("Capitán: " + game.getNickname());
 
-            root.setUserData(game);
+            PlacementController controller = loader.getController();
+            controller.initGame(game);
             nicknameField.getScene().setRoot(root);
 
         } catch (IOException | IllegalArgumentException ex) {
