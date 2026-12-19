@@ -36,7 +36,7 @@ public class Board implements Serializable {
      * Se lanza cuando un barco no puede colocarse porque queda fuera del tablero
      * o se superpone con otro barco.
      */
-    public class InvalidPlacementException extends Exception {
+    public static class InvalidPlacementException extends Exception {
         /**
          * Crea la excepción con el motivo del error.
          *
@@ -50,7 +50,7 @@ public class Board implements Serializable {
     /**
      * Se lanza cuando se intenta disparar a una casilla que ya fue disparada.
      */
-    public class CellAlreadyShotException extends RuntimeException {
+    public static class CellAlreadyShotException extends RuntimeException {
         /**
          * Crea la excepción con el motivo del error.
          *
