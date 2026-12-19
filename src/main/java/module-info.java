@@ -7,4 +7,5 @@ module com.fpoe.batallanaval {
 
     opens com.fpoe.batallanaval.view to javafx.fxml;
     exports com.fpoe.batallanaval.view;
+    opens com.fpoe.batallanaval.controller to javafx.fxml;
 }
