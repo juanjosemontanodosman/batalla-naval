@@ -363,33 +363,6 @@ public class PlacementController {
             FXMLLoader loader = new FXMLLoader(url);
             Parent root = loader.load();
 
-            BoardView playerBoard = (BoardView)
-                loader.getNamespace().get("playerBoard");
-
-            Label player = (Label)
-                loader.getNamespace().get("playerLabel");
-
-            if (playerBoard == null || player == null) {
-                throw new IOException(
-                    "Revisa los identificadores del tablero."
-                );
-            }
-
-            for (Ship ship : positions.values()) {
-
-                boolean horizontal = ship.getOrientation()
-                    == Ship.Orientation.HORIZONTAL;
-
-                playerBoard.placeShip(
-                    ship.getRow(),
-                    ship.getCol(),
-                    ship.getSize(),
-                    horizontal
-                );
-            }
-
-            player.setText("Capitán: " + game.getNickname());
-
             for (Ship ship : positions.values()) {
                 game.placeShip(
                     ship.getRow(),
@@ -401,7 +374,8 @@ public class PlacementController {
             }
 
             game.start();
-            root.setUserData(game);
+            GameController controller = loader.getController();
+            controller.initGame(game);
 
             var scene = positionBoard.getScene();
             scene.setRoot(root);
