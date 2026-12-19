@@ -153,3 +153,118 @@
     -fx-font-size: 13px;
     -fx-text-fill: #9fb8d1;
 }
+
+
+/* ===== Tableros 10x10 ===== */
+.board {
+    -fx-background-color: rgba(0, 0, 0, 0.25);
+    -fx-background-radius: 6px;
+    -fx-padding: 4px;
+}
+
+/* Cada casilla: agua azul con lineas finas */
+.board-cell {
+    -fx-background-color: #1f7fb5;
+    -fx-border-color: rgba(255, 255, 255, 0.28);
+    -fx-border-width: 0.5px;
+}
+
+/* En el tablero enemigo la casilla se ilumina al pasar el mouse */
+.target-board .board-cell:hover {
+    -fx-background-color: #35a3df;
+    -fx-cursor: crosshair;
+}
+
+/* Letras A-J y numeros 1-10 */
+.coord-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f2c14e;
+}
+
+/* ===== Barcos (ShipShape) ===== */
+.ship {
+    -fx-cursor: hand;
+}
+
+.ship-deck {
+    -fx-fill: #c5d1de;
+}
+
+.ship-turret {
+    -fx-fill: #34495e;
+    -fx-stroke: #c5d1de;
+    -fx-stroke-width: 1px;
+}
+
+.fleet-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d6e6f5;
+}
+
+/* ===== Marcas de los disparos (MarkerFactory) ===== */
+.marker-water {
+    -fx-stroke: #e53935;
+}
+
+.marker-bomb {
+    -fx-fill: #212121;
+    -fx-stroke: black;
+}
+
+.marker-bomb-shine {
+    -fx-fill: #9e9e9e;
+}
+
+.marker-fuse {
+    -fx-stroke: #8d6e63;
+}
+
+.marker-spark {
+    -fx-fill: #ffb300;
+    -fx-effect: dropshadow(gaussian, #ff6f00, 6, 0.6, 0, 0);
+}
+
+.marker-sunk-bg {
+    -fx-fill: rgba(183, 28, 28, 0.55);
+}
+
+.marker-flame {
+    -fx-fill: #ff5722;
+    -fx-stroke: #bf360c;
+    -fx-stroke-width: 1px;
+}
+
+.marker-flame-core {
+    -fx-fill: #ffca28;
+}
+
+/* ===== Pantalla de batalla ===== */
+.turn-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4fc3f7;
+}
+
+.sunk-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f2c14e;
+}
+
+.message-info {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+}
+
+.legend {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 8px;
+    -fx-padding: 4px 14px;
+}
+
+.legend-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: white;
+}
