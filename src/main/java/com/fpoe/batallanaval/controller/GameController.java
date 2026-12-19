@@ -57,6 +57,11 @@ public class GameController {
     private void afterShot(String actor, int row, int col, Board.ShotResult result) {
         String coordinate = "" + (char) ('A' + col) + (row + 1);
         messageLabel.setText(actor + " en " + coordinate + ": " + result);
+        try {
+            com.fpoe.batallanaval.persistence.GameStorage.save(game);
+        } catch (java.io.IOException ex) {
+            messageLabel.setText("No se pudo guardar: " + ex.getMessage());
+        }
         refresh();
     }
 

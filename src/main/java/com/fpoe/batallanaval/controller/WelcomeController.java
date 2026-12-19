@@ -23,6 +23,36 @@ public class WelcomeController {
         newGameButton.setOnAction(event -> newGame());
         nicknameField.setOnAction(event -> newGame());
         continueButton.setDisable(true);
+        try {
+            GameFacade saved = com.fpoe.batallanaval.persistence.GameStorage.load();
+            if (saved != null) {
+                continueButton.setDisable(false);
+                continueButton.setOnAction(event -> resume(saved));
+            }
+        } catch (IOException ex) {
+            messageLabel.setText("No se pudo leer la partida: " + ex.getMessage());
+        }
+    }
+
+    /**
+     * Abre la batalla sin generar otra flota.
+     * @param saved partida activa recuperada del disco
+     */
+    private void resume(GameFacade saved) {
+        try {
+            var url = getClass().getResource("/com/fpoe/batallanaval/game-view.fxml");
+            if (url == null) throw new IOException("Falta game-view.fxml");
+            FXMLLoader loader = new FXMLLoader(url);
+            Parent root = loader.load();
+            GameController controller = loader.getController();
+            if (controller == null) throw new IOException("Falta GameController");
+            controller.initGame(saved);
+            var scene = nicknameField.getScene();
+            scene.setRoot(root);
+            scene.getWindow().sizeToScene();
+        } catch (IOException ex) {
+            messageLabel.setText("No se pudo continuar: " + ex.getMessage());
+        }
     }
 
     /** Valida el nombre y abre la vista de colocacion. */
