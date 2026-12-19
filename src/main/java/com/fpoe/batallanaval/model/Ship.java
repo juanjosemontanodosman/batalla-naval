@@ -7,16 +7,17 @@ public class Ship implements Serializable {
 
     private final int size;
     public enum ShipType { PORTAAVIONES, SUBMARINO, DESTRUCTOR, FRAGATA }
+    public enum Orientation { HORIZONTAL, VERTICAL }
+    public Orientation placement;
     private final int row;        // fila inicial
     private final int col;        // columna inicial
-    private final boolean horizontal;
     private int hits;
 
-    public Ship(int size, int row, int col, boolean horizontal) {
+    public Ship(int size, int row, int col, Orientation placement) {
         this.size = size;
         this.row = row;
         this.col = col;
-        this.horizontal = horizontal;
+        this.placement = placement;
         this.hits = 0;
     }
 
@@ -30,7 +31,7 @@ public class Ship implements Serializable {
         int currentCol = col;
         for (int i = 0; i < size; i++){
             cells.add(new Integer[]{currentRow, currentCol});
-            if (horizontal){
+            if (placement == Orientation.HORIZONTAL){
                 currentCol++;
             } else {
                 currentRow++;
@@ -65,8 +66,8 @@ public class Ship implements Serializable {
         return col;
     }
 
-    public boolean isHorizontal() {
-        return horizontal;
+    public Orientation getOrientation() {
+        return placement;
     }
 
     public int getHits() {
