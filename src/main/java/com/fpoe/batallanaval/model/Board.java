@@ -4,6 +4,13 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 public class Board implements Serializable {
+
+    public enum ShotResult {
+        AGUA,
+        TOCADO,
+        HUNDIDO
+    }
+
     public static final int SIZE = 10;
     public static final int[] FLEET = {4, 3, 3, 2, 2, 2, 1, 1, 1, 1};
 

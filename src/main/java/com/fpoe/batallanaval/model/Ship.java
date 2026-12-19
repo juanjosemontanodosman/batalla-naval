@@ -6,6 +6,7 @@ import java.util.ArrayList;
 public class Ship implements Serializable {
 
     private final int size;
+    public enum ShipType { PORTAAVIONES, SUBMARINO, DESTRUCTOR, FRAGATA }
     private final int row;        // fila inicial
     private final int col;        // columna inicial
     private final boolean horizontal;
@@ -41,6 +42,20 @@ public class Ship implements Serializable {
     public int getSize() {
         return size;
     }
+
+    public ShipType getType(){
+        switch (size){
+            case 1:
+                return ShipType.FRAGATA;
+            case 2:
+                return ShipType.DESTRUCTOR;
+            case 3:
+                return ShipType.SUBMARINO;
+            default:
+                return ShipType.PORTAAVIONES;
+        }
+    }
+
 
     public int getRow() {
         return row;

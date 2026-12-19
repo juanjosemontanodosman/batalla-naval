@@ -4,12 +4,12 @@ import java.io.Serializable;
 
 public class Cell implements Serializable {
     private Ship ship;     // nulo si no hay un barco ahí
-    private boolean shot;
+    public enum CellState { EMPTY, SHIP, WATER, HIT, SUNK }
+    private CellState state = CellState.EMPTY;
 
-    public boolean hasShip() { return ship != null; }
-    public boolean isShot() { return shot; }
+    public CellState getState() { return state; }
 
-    public void setShot(boolean shot) {
-        this.shot = shot;
+    public void setState(CellState state) {
+        this.state = state;
     }
 }
