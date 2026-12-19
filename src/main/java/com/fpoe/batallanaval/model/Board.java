@@ -40,8 +40,8 @@ public class Board implements Serializable {
 
     public void placeShip(Ship ship) throws InvalidPlacementException {
         if (
-                ship.getCol() < 0 || ship.getCol() > 10-(ship.getOrientation() == Ship.Orientation.VERTICAL ? ship.getSize() : 1) ||
-                ship.getRow() < 0 || ship.getRow() > 10-(ship.getOrientation() == Ship.Orientation.HORIZONTAL ? ship.getSize() : 1)
+                ship.getCol() < 0 || ship.getCol() > 10-(ship.getOrientation() == Ship.Orientation.HORIZONTAL ? ship.getSize() : 1) ||
+                ship.getRow() < 0 || ship.getRow() > 10-(ship.getOrientation() == Ship.Orientation.VERTICAL ? ship.getSize() : 1)
         ){
             throw new InvalidPlacementException("Posición fuera de rango");
         }
@@ -54,6 +54,7 @@ public class Board implements Serializable {
 
         for (Integer[] cell : ship.occupiedCells()){
             grid[cell[0]][cell[1]].setShip(ship);
+            grid[cell[0]][cell[1]].setState(Cell.CellState.SHIP);
         }
         ships.add(ship);
     }
@@ -66,25 +67,46 @@ public class Board implements Serializable {
                 try {
                     placeShip(new Ship(size, (int)(Math.random()*10), (int)(Math.random()*10), (int)(Math.random()*2) == 0 ? Ship.Orientation.HORIZONTAL : Ship.Orientation.VERTICAL));
                 } catch (InvalidPlacementException e) {
+                    for (int row = 0; row < SIZE; row++) {
+                        for (int col = 0; col < SIZE; col++) {
+                            grid[row][col].setShip(null);
+                            grid[row][col].setState(Cell.CellState.EMPTY);
+                        }
+                    }
+                    ships.clear();
                     isBoardReady = false;
                     break;
                 }
             }
-        } while (isBoardReady);
+        } while (!isBoardReady);
     }
 
     public ShotResult receiveShot(int row, int col) {
+        if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
+            throw new IndexOutOfBoundsException("Casilla fuera del tablero");
+        }
         Cell cell = grid[row][col];
-        if (cell.getState() == Cell.CellState.HIT || cell.getState() == Cell.CellState.SHIP) {
+        if (cell.getState() == Cell.CellState.WATER
+                || cell.getState() == Cell.CellState.HIT
+                || cell.getState() == Cell.CellState.SUNK) {
             throw new CellAlreadyShotException("Casilla (" + row + "," + col + ") ya disparada");
         }
-        cell.setState(Cell.CellState.HIT);
+
         if (!cell.hasShip()) {
+            cell.setState(Cell.CellState.WATER);
             return ShotResult.AGUA;
         }
+
         Ship ship = cell.getShip();
         ship.registerHit();
-        return ship.isSunk() ? ShotResult.HUNDIDO : ShotResult.TOCADO; // tocado / hundido
+        if (ship.isSunk()) {
+            for (Integer[] c : ship.occupiedCells()) {
+                grid[c[0]][c[1]].setState(Cell.CellState.SUNK);
+            }
+            return ShotResult.HUNDIDO;
+        }
+        cell.setState(Cell.CellState.HIT);
+        return ShotResult.TOCADO;
     }
 
     public boolean allShipsSunk() {
